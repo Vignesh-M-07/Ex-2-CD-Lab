@@ -1,6 +1,4 @@
 # Ex-2-GENERATION OF LEXICAL TOKENS LEX FLEX TOOL
-# Name : Vignesh M
-# Register Number : 212223040235
 # AIM
 ## To write a lex program to implement lexical analyzer to recognize a few patterns.
 # ALGORITHM
@@ -32,64 +30,54 @@
 
 6.	Compile the lex program with lex compiler to produce output file as lex.yy.c. eg $ lex filename.l $ cc lex.yy.c
 7.	Compile that file with C compiler and verify the output.
-# Program :
-```
 
+
+# CODE
+
+```
+%{
 #include <stdio.h>
 #include <ctype.h>
-#include <string.h>
+%}
 
-int main()
-{
-    char s[100];
-    int i = 0;
+%%
 
-    printf("Enter the input: ");
-    fgets(s, sizeof(s), stdin);
+"if"        { printf("Keyword: %s\n", yytext); }
+"else"      { printf("Keyword: %s\n", yytext); }
+"while"     { printf("Keyword: %s\n", yytext); }
+"for"       { printf("Keyword: %s\n", yytext); }
 
-    while (s[i] != '\0')
-    {
-        if (isspace(s[i]))
-        {
-            i++;
-        }
-        else if (isalpha(s[i]) || s[i] == '_')
-        {
-            printf("Identifier: ");
-            while (isalnum(s[i]) || s[i] == '_')
-                printf("%c", s[i++]);
-            printf("\n");
-        }
-        else if (isdigit(s[i]))
-        {
-            printf("Number: ");
-            while (isdigit(s[i]))
-                printf("%c", s[i++]);
-            printf("\n");
-        }
-        else if (strchr("+-*/=", s[i]))
-        {
-            printf("Operator: %c\n", s[i]);
-            i++;
-        }
-        else
-        {
-            printf("Special Symbol: %c\n", s[i]);
-            i++;
-        }
-    }
+[0-9]+      { printf("Number: %s\n", yytext); }
+[a-zA-Z_][a-zA-Z0-9_]*   { printf("Identifier: %s\n", yytext); }
 
+"=="|"="    { printf("Operator: %s\n", yytext); }
+"+"|"-"|"*"|"/" { printf("Operator: %s\n", yytext); }
+
+[ \t\n]     ;   // Ignore whitespace
+.           { printf("Unknown: %s\n", yytext); }
+
+%%
+
+int main(int argc, char **argv) {
+    yylex();
     return 0;
 }
 
-
-
+int yywrap() {
+    return 1;
+}
 ```
+
+
 # INPUT
- # a = 10 + 20
+
+a+b/c*3
+
 # OUTPUT
-<img width="1918" height="1079" alt="image" src="https://github.com/user-attachments/assets/f0a36b30-1523-4f76-b131-c56dff4407cd" />
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/d3b532e2-37c0-4d78-8803-e4b0ad7b33a8" />
+
+<img width="641" height="317" alt="Screenshot 2026-12-07 143732" src="https://github.com/user-attachments/assets/541a14fb-0c29-4bde-8109-356056ff93e9" />
+
+
 
 # RESULT
 ## The lexical analyzer is implemented using lex and the output is verified.
